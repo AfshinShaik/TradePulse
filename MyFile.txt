@@ -1,0 +1,1 @@
+first creste 2 sub folders 1 backend 2nd install react - name it frontend
