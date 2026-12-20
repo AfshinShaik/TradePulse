@@ -8,7 +8,7 @@ body {
 }
 
 #root {
-  background-color: #ffffff !important;
+  background-color:#ffffff !important;
   color: #212529 !important;
   padding: 0;
   min-height: 100vh;
@@ -21,4 +21,57 @@ code {
 
 .nav-item{
   margin-left: 40px;
+}
+
+.lift-card {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 16px; /* Controls how curved the corners are */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.lift-card:hover {
+  transform: translateY(-8px); /* Lifts the box upward by 8px */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12); /* Deepens shadow to enhance height */
+}
+
+@media (min-width: 992px) {
+  .wide-boxes-row {
+    width: 116%;       /* Stretches the 3-box row 16% wider than the container */
+    margin-left: -8%;  /* Shifts it left by half of 16% so it stays perfectly centered */
+  }
+}
+
+/*btn hover effect*/
+.btn-lift {
+  display: inline-block;
+  transform: translateY(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.btn-lift:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14) !important;
+}
+
+.btn-lift:active {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+/*a underline hover */
+a:not(.btn) {
+  text-decoration: none;
+}
+
+a:not(.btn):hover {
+  text-decoration: underline;
+}
+
+#supportHero{
+  background-color: blue;
+  color:whitesmoke;
 }

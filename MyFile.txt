@@ -1,1 +1,6 @@
 first creste 2 sub folders 1 backend 2nd install react - name it frontend
+
+create files for each page under seperate folders
+design the text and css
+and then get react router dom install 
+in index.js import routers and create routes

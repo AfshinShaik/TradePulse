@@ -88,10 +88,8 @@ Attention investors: 1) Stock brokers can accept securities as margins from clie
             <span>BSE</span>
             <span>MCX</span>
             <span>Terms&conditions</span>
-            <span>Policies&procedures</span>
             <span>PrivacyPolicy</span>
             <span>Disclosure</span>
-            <span>For investor's attention</span>
             <span >Invester charter</span>
             <span></span>
             <span></span>

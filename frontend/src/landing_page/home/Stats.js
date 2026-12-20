@@ -4,7 +4,7 @@ function Stats() {
     return ( 
         <div className='container-fluid px-5 ml-3 mb-5 mt-5'>
             <div className='row align-items-center'>
-                <div className='  col-md-6 pe-lg-5'>
+                <div className='  col-lg-6 pe-lg-5'>
                     <h1 className='fs-2 mb-5'>Trust with confidence</h1>
 
                     <h2 className='fs-4'>Customer first time always</h2>
@@ -27,7 +27,7 @@ function Stats() {
                         With initiatives like Nudge and Kill Switch, we don't just facilitate transactions, but actively help you do better with your money.
                     </p>
                 </div>
-                <div className='col-6 mt-5  ml-4'>
+                <div className='col-lg-6 mt-5  ml-4'>
                     <img src='media/images/ecosystem.png' alt='ecesystem' style={{width:"100%"}}></img>
                     <div className='text-center'>
                         <a href='http' className='mx-5 ' style={{textDecoration:'none'}}>Explore our products <i class="fa fa-long-arrow-right" aria-hidden="true"></i> </a>

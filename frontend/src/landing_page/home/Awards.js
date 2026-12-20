@@ -4,10 +4,10 @@ function Awards() {
     return ( 
         <div className='container-fluid px-5 mt-5 mb-5'>
             <div className='row'>
-                <div className='col-6 p-1 mb-5'>
+                <div className='col-lg-6 p-1 mb-5'>
                     <img src='media/images/largestBroker.svg' alt="award" style={{width:"80%"}}></img>
                 </div>
-                <div className='col-6 p-3 '>
+                <div className='col-lg-6 p-3 '>
                     <h1>Largest stock broker in India</h1>
                     <p className='mt-3 fs-5'>2+ millon Zerodha clients contribute to over 15% of all retail order volumes in India daily by trading and investing in:</p>
                     <div className='row mt-5 mb-4'>
