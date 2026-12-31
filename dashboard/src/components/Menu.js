@@ -22,7 +22,7 @@ const Menu = () => {
             { withCredentials: true }
         );
 
-        window.location.href = "http://localhost:3000/login";
+        window.location.href = "https://tradepulse-frontend-gamma.vercel.app/login";
     } catch (error) {
         console.log("Logout failed:", error);
     }
