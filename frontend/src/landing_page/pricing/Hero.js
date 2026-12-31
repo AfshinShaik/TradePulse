@@ -18,7 +18,7 @@ function Hero() {
       <div className="row g-4 mb-5 mt-5 wide-boxes-row">
         <div className="col-lg-4 text-center">
           <div className="lift-card p-4 h-100">
-            <img src='media/images/pricingEquity.svg'  style={{width:"70%"}}/>      
+            <img src='media/images/pricingEquity.svg' alt='pricing hero'  style={{width:"70%"}}/>      
             <h4 className='fs-3 mt-2 mb-2'>Free Equity Delivery</h4>
             <p className="text-muted mb-3 mt-3 fs-5 ">
              All equity delivery investments (NSE , BSE) are absolutely free--₹0 brokerage
@@ -28,7 +28,7 @@ function Hero() {
 
         <div className="col-lg-4 text-center">
           <div className="lift-card p-4 h-100">
-           <img src='media/images/intradayTrades.svg'  style={{width:"70%"}}/>    
+           <img src='media/images/intradayTrades.svg' alt="price image"  style={{width:"70%"}}/>    
             <h4 className='fs-3 mt-2 mb-2'>Intraday and F&O trades</h4>
             <p className="text-muted mb-3 mt-3 fs-5 ">
                 Flat ₹20 or 0.03% (whichever is lower) per executed order
@@ -38,7 +38,7 @@ function Hero() {
 
         <div className="col-lg-4 text-center">
           <div className="lift-card p-4 h-100">
-            <img src='media/images/pricingEquity.svg'  style={{width:"70%"}}/>    
+            <img src='media/images/pricingEquity.svg' alt="pricing sec"  style={{width:"70%"}}/>    
             <h4 className='fs-3 mt-2 mb-2'>Free direct MF</h4>
             <p className="text-muted mb-4 mt-3 fs-5 ">
               All direct mutual funds investments are free--₹0 commission & DP charges

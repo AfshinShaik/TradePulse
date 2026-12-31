@@ -18,7 +18,7 @@ function LeftImage({imageUrl , productName , productDescription , tryDemo , lear
                     <a className='fs-5 text-primary mb-3' style={{marginLeft:"50px" , textDecoration:"None"}} href={learnMore} >Learn More</a> <br />
                     </div>
                     <div className='mt-4'>
-                    <a href={googlePlay} > <img src="media/images/googlePlayBadge.svg" /></a>
+                    <a href={googlePlay} > <img src="media/images/googlePlayBadge.svg" alt="left img"/></a>
                     <a href={appStore} style={{marginLeft:"50px" }} >   <img src="media/images/appStoreBadge.svg" /></a>
                     </div>
                 </div>

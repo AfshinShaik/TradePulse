@@ -14,7 +14,7 @@ function RightImage({imageUrl , productName , productDescription , tryDemo , lea
                     </div>
                     <div className='mt-4'>
                     <a href={googlePlay} > <img src="media/images/googlePlayBadge.svg" /></a>
-                    <a href={appStore} style={{marginLeft:"50px" }} >   <img src="media/images/appStoreBadge.svg" /></a>
+                    <a href={appStore} style={{marginLeft:"50px" }} >   <img src="media/images/appStoreBadge.svg" alt="right img"/></a>
                     </div>
                 </div>
                   <div className='col-1 mb-5'></div>
