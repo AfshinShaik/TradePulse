@@ -4,17 +4,30 @@ const express = require("express");
 const mongoose = require("mongoose");
 const  bodyParser  = require("body-parser");
 const  cors  = require("cors");
+const cookieParser = require("cookie-parser");
 
 const { HoldingsModel } = require("./model/HoldingsModel");
 const { PositionsModel } = require("./model/PositionsModel");
+const {OrdersModel } = require("./model/OrdersModel");
+
+const authRoute = require("./Routes/AuthRoute");
+const { userVerification } = require("./Middlewares/AuthMiddleware");
+const axios = require("axios");
 
 const PORT = process.env.PORT || 3002;
 const url = process.env.MONGO_URL;
 
 const app = express();
 
-app.use(cors());
+app.use(express.json());
+app.use(cors({
+    origin: ["http://localhost:3000", "http://localhost:3001"], // Your React frontend & dashboard URLs
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true, // Required so cookies can be saved in the browser
+  }));
 app.use(bodyParser.json());
+app.use(cookieParser());
+
 
 //  app.get("/addholdings" , async(req,res) => {
 //     let tempHoldings =  [
@@ -185,27 +198,121 @@ app.use(bodyParser.json());
 
 // });
 
-app.get("/allHoldings" , async(req , res) => {
+//for signup
+
+
+app.use("/", authRoute);    //for sign up
+
+app.get("/allHoldings" ,userVerification , async(req , res) => {
     let allHoldings = await HoldingsModel.find({});
     res.json(allHoldings);
 });
 
-app.get("/allPositions" , async(req , res) => {
+app.get("/allPositions" ,userVerification, async(req , res) => {
     let allPositions = await PositionsModel.find({});
     res.json(allPositions);
 });
 
-app.listen( PORT , () => {
-    console.log(`App started ${PORT}`);
-    
-    mongoose.connect(url);
-    console.log("db connected!");
+mongoose.connect(url)
+.then(() => {
+    console.log("MongoDB connected successfully");
+
+    app.listen(PORT, () => {
+        console.log(`App started on port ${PORT}`);
+    });
+})
+.catch((err) => {
+    console.log("MongoDB connection failed:", err);
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`App started on port ${PORT}`);
-  mongoose
-    .connect(url)
-    .then(() => console.log("db connected!"))
-    .catch((err) => console.error("DB connection failed:", err));
+app.post("/newOrder" ,userVerification , async(req,res) => {
+     const buyQty = Number(req.body.qty);    
+    const buyPrice = Number(req.body.price); 
+    let newOrder = new OrdersModel({
+        name : req.body.name,
+        qty : buyQty,
+        price : buyPrice,
+        mode : req.body.mode,
+    });
+    await newOrder.save();
+
+    let existingHolding = await HoldingsModel.findOne({ name: req.body.name });
+  if (existingHolding) {
+    existingHolding.qty += buyQty;
+    await existingHolding.save();
+  } else {
+    let newHolding = new HoldingsModel({
+      name: req.body.name,
+      qty: buyQty,
+      avg: buyPrice,
+      price: buyPrice,
+      net: "+0.00%",
+      day: "+0.00%",
+    });
+    await newHolding.save();
+  }
+    res.send("Order saved!");
+});
+
+app.post("/sellOrder" ,userVerification , async (req,res) => {
+    const { name , qty , price , mode} = req.body;
+  
+    const stockExist = await HoldingsModel.findOne({name});
+  
+
+    const sellQty = Number(qty);
+
+    if(!stockExist || stockExist.qty < sellQty){
+        return res.status(400).json({
+            message : `Stock quantity is more than u own or not exists`,
+        });
+    };
+
+    stockExist.qty -= sellQty;
+    if(stockExist.qty == 0){
+        await HoldingsModel.deleteOne({name});
+    }
+    else{
+        await stockExist.save();
+    }
+
+    const newSellOrder = new OrdersModel({
+        name,
+        qty : sellQty,
+        price : Number(price),
+        mode : "SELL",
+    });
+
+    await newSellOrder.save();
+    res.status(200).json({ message: "Sell order executed!" });
+
+});
+
+//for live data
+
+
+app.get("/quote/:symbol", async (req, res) => {
+  try {
+    const symbol = req.params.symbol.toUpperCase();
+    const apiKey = process.env.FINNHUB_API_KEY;
+     const finnhubEndpoint = "https://finnhub.io" + "/api/v1/quote";
+
+    const response = await axios.get(finnhubEndpoint, {
+        params: {
+        symbol: symbol,
+        token: apiKey,
+  },
+});
+
+
+    res.json({
+      name: symbol,
+      price: response.data.c,
+      percent: `${response.data.dp ? response.data.dp.toFixed(2) : "0.00"}%`,
+      isDown: response.data.d < 0,
+    });
+  } catch (error) {
+    console.error("Finnhub API Error:", error.response?.data || error.message);
+    res.status(500).json({ error: "Failed to fetch live quote" });
+  }
 });

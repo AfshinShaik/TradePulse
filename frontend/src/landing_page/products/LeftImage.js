@@ -3,7 +3,7 @@ import React from 'react';
 function LeftImage({imageUrl , productName , productDescription , tryDemo , learnMore , googlePlay , appStore}) {
     return ( 
         
-        <div className='container-fluid px-5 mt-5 mb-5'>
+        <div className='container-fluid px-5 mt-5 mb-5' id="investment-offerings">
             <div className='row mt-5 mb-5'>
                 <div className='col-lg-5 p-5 mb-5'>
                     <img src={imageUrl} alt={productName} style={{width:"100%"}}/>

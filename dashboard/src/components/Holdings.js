@@ -2,6 +2,7 @@ import React  from "react";
 import { useState , useEffect } from 'react';
 
 import axios from "axios";
+import { VerticalGraph } from "./VerticalGraph";
 
 // import {holdings } from "../data/data";
 
@@ -9,12 +10,53 @@ const Holdings = () => {
 
   const [ allHoldings , setAllHoldings ] = useState([]);
 
+
+
   useEffect ( () => {
-      axios.get("http://localhost:3002/allHoldings").then ( ( res )=> {
+      axios.get(`${process.env.REACT_APP_API_URL}/allHoldings`, {
+        withCredentials: true
+    }).then ( ( res )=> {
         console.log(res.data);
         setAllHoldings(res.data);
       });
   } , [] );
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAllHoldings((prevHoldings) =>
+        prevHoldings.map((stock) => {
+          // Random price tick between -0.5% and +0.5% every 3 seconds
+          const changePercent = (Math.random() - 0.5) * 1;
+          const newPrice = +(stock.price * (1 + changePercent / 100)).toFixed(2);
+          const netChange = (((newPrice - stock.avg) / stock.avg) * 100).toFixed(2);
+
+          return {
+            ...stock, // Keeps stock.name, stock.qty, and stock.avg unchanged!
+            price: newPrice,
+            net: `${netChange >= 0 ? "+" : ""}${netChange}%`,
+            day: `${changePercent >= 0 ? "+" : ""}${changePercent.toFixed(2)}%`,
+            isLoss: newPrice < stock.avg,
+          };
+        })
+      );
+    }, 3000); // Updates every 3 seconds
+  return () => clearInterval(interval);
+  }, []);
+
+  const labels = allHoldings.map ( (subArray ) => subArray["name"]);
+  
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: ' Stock Price',
+        data: allHoldings.map ( (stock)=> stock.price),
+        backgroundColor: 'rgba(255, 99, 132, 0.5)'
+      },
+      
+    ]
+  }
+  
 
   return (
     <>
@@ -77,6 +119,8 @@ const Holdings = () => {
           <p>P&L</p>
         </div>
       </div>
+
+      <VerticalGraph data={data} />
     </>
   );
 };

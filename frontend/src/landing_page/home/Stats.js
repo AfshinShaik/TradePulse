@@ -30,7 +30,7 @@ function Stats() {
                 <div className='col-lg-6 mt-5  ml-4'>
                     <img src='media/images/ecosystem.png' alt='ecesystem' style={{width:"100%"}}></img>
                     <div className='text-center'>
-                        <a href='http' className='mx-5 ' style={{textDecoration:'none'}}>Explore our products <i class="fa fa-long-arrow-right" aria-hidden="true"></i> </a>
+                        <a href='http' className='mx-5 ' style={{textDecoration:'none'}}>Explore our products <i className="fa fa-long-arrow-right" aria-hidden="true"></i> </a>
                         <a href='http' style={{textDecoration:'none'}}>Try Kite Demo <i class="fa fa-long-arrow-right" aria-hidden="true"></i></a>
                     </div>
                 </div>

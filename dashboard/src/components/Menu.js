@@ -1,5 +1,6 @@
 import React , { useState } from "react";
-import {Link} from "react-router-dom"
+import {Link} from "react-router-dom";
+import axios from "axios";
 
 
 const Menu = () => {
@@ -13,7 +14,19 @@ const Menu = () => {
   const handleProfileClick = (index) => {
     setIsProfileDropdown(!isProfileDropdown);
   }
-  
+  const handleLogout = async () => {
+    try {
+        await axios.post(
+            `${process.env.REACT_APP_API_URL}/logout`,
+            {},
+            { withCredentials: true }
+        );
+
+        window.location.href = "http://localhost:3000/login";
+    } catch (error) {
+        console.log("Logout failed:", error);
+    }
+};
   const menuClass = "menu";
   const activeMenuClass = "menu selected";
  
@@ -59,6 +72,17 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
+        <button onClick={handleLogout} style={{
+        backgroundColor: "#e74c3c",
+        color: "white",
+        padding: "8px 16px",
+        border: "none",
+        borderRadius: "5px",
+        cursor: "pointer",
+        fontWeight: "500"
+    }}>
+    Logout
+</button>
         <div className="profile" onClick={handleProfileClick}>
           <div className="avatar">ZU</div>
           <p className="username">USERID</p>
