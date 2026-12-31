@@ -28,7 +28,7 @@ function Hero() {
 
         <div className="col-lg-4 text-center">
           <div className="lift-card p-4 h-100">
-           <img src='media/images/intradayTrades.svg' alt="price image"  style={{width:"70%"}}/>    
+           <img src='media/images/intradayTrades.svg' alt="price plans"  style={{width:"70%"}}/>    
             <h4 className='fs-3 mt-2 mb-2'>Intraday and F&O trades</h4>
             <p className="text-muted mb-3 mt-3 fs-5 ">
                 Flat ₹20 or 0.03% (whichever is lower) per executed order
