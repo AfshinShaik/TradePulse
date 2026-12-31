@@ -21,7 +21,8 @@ const app = express();
 
 app.use(express.json());
 app.use(cors({
-    origin: ["http://localhost:3000", "http://localhost:3001"], // Your React frontend & dashboard URLs
+    origin: ["http://localhost:3000", "http://localhost:3001", "https://tradepulse-frontend-gamma.vercel.app",
+        "https://tradepulse-dashboard-gray.vercel.app"], // Your React frontend & dashboard URLs
     methods: ["GET", "POST", "PUT", "DELETE"],
     credentials: true, // Required so cookies can be saved in the browser
   }));
